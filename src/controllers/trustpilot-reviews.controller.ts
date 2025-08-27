@@ -6,9 +6,9 @@ export async function retrieveTrustpilotReviews(req: Request, res: Response) {
   const page = +(req.query.page ?? 1);
   const perPage = +(req.query.perPage ?? 100);
 
-  const reviews = await getTrustpilotReviews(language, page, perPage);
+  const reviewsData = await getTrustpilotReviews(language, page, perPage);
 
-  res.json({ reviews });
+  res.json(reviewsData);
 }
 
 export async function retrieveTrustpilotReviewsSummary(

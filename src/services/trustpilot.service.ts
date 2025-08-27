@@ -17,6 +17,13 @@ export async function getTrustpilotReviews(
     },
   );
 
+  const hasNextPage = data.links.some(
+    (link: { rel: string }) => link.rel === 'next-page',
+  );
+  const hasPrevPage = data.links.some(
+    (link: { rel: string }) => link.rel === 'prev-page',
+  );
+
   const reviews = data.reviews.map(
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore
@@ -35,7 +42,7 @@ export async function getTrustpilotReviews(
     }),
   );
 
-  return reviews;
+  return { reviews, pagination: { hasNextPage, hasPrevPage } };
 }
 
 export async function getTrustpilotReviewsSummary() {
