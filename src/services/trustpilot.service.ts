@@ -1,0 +1,38 @@
+import { TRUSTPILOT_BUID } from '@config/env';
+import { trustpilotHttpClient } from '@http-clients';
+
+export async function getTrustpilotReviews(
+  language: string,
+  page: number,
+  perPage: number,
+) {
+  const { data } = await trustpilotHttpClient.get(
+    `business-units/${TRUSTPILOT_BUID}/reviews`,
+    {
+      params: {
+        perPage,
+        page,
+        language,
+      },
+    },
+  );
+
+  const reviews = data.reviews.map(
+    // @ts-ignore
+    ({ id, stars, title, text, language, isVerified, status, consumer }) => ({
+      id,
+      stars,
+      title,
+      text,
+      language,
+      isVerified,
+      status,
+      author: {
+        id: consumer.id,
+        name: consumer.displayName,
+      },
+    }),
+  );
+
+  return reviews;
+}
