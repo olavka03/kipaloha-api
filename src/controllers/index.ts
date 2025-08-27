@@ -1,1 +1,1 @@
-export * from './trustpilot.controller';
+export * from './trustpilot-reviews.controller';

@@ -18,6 +18,7 @@ export async function getTrustpilotReviews(
   );
 
   const reviews = data.reviews.map(
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore
     ({ id, stars, title, text, language, isVerified, status, consumer }) => ({
       id,
@@ -35,4 +36,17 @@ export async function getTrustpilotReviews(
   );
 
   return reviews;
+}
+
+export async function getTrustpilotReviewsSummary() {
+  const { data } = await trustpilotHttpClient.get(
+    `business-units/${TRUSTPILOT_BUID}`,
+  );
+
+  const { score, numberOfReviews } = data;
+
+  return {
+    numberOfReviews: numberOfReviews.total,
+    score: score.stars,
+  };
 }
